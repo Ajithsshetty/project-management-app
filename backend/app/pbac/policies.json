@@ -1,0 +1,46 @@
+{
+  "version": "1.0",
+  "policies": {
+    "project:view": {
+      "description": "A user can only view projects of which they are a member.",
+      "require_project_member": true
+    },
+    "project:update": {
+      "description": "Only the project owner may update project details.",
+      "require_project_owner": true
+    },
+    "project:delete": {
+      "description": "Only the project owner may delete a project.",
+      "require_project_owner": true
+    },
+    "project:manage_members": {
+      "description": "Only the project owner may add or remove project members.",
+      "require_project_owner": true
+    },
+    "task:create": {
+      "description": "Only project members may create tasks.",
+      "require_project_member": true
+    },
+    "task:view": {
+      "description": "Only project members may view tasks in a project.",
+      "require_project_member": true
+    },
+    "task:update": {
+      "description": "A task may be updated if the user created the task or the task is assigned to the user.",
+      "require_project_member": true,
+      "allow_task_creator_or_assignee": true
+    },
+    "task:delete": {
+      "description": "A task may only be deleted if the task status is Todo and the requesting user is the project owner.",
+      "require_project_owner": true,
+      "required_task_status": "Todo"
+    },
+    "task:complete": {
+      "description": "A task may only be marked as Completed if it has an assignee and all required task information has been completed.",
+      "require_project_member": true,
+      "allow_task_creator_or_assignee": true,
+      "require_assignee_for_completion": true,
+      "require_complete_task_info": true
+    }
+  }
+}
