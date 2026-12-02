@@ -10,11 +10,6 @@ depends_on: Union[str, Sequence[str], None] = None
 
 
 def upgrade() -> None:
-    task_status_enum = sa.Enum("Todo", "In Progress", "Completed", name="task_status_enum")
-    task_priority_enum = sa.Enum("Low", "Medium", "High", name="task_priority_enum")
-    task_status_enum.create(op.get_bind(), checkfirst=True)
-    task_priority_enum.create(op.get_bind(), checkfirst=True)
-
     op.create_table(
         "users",
         sa.Column("id", sa.Integer(), nullable=False),
@@ -58,8 +53,8 @@ def upgrade() -> None:
         sa.Column("project_id", sa.Integer(), nullable=False),
         sa.Column("title", sa.String(length=200), nullable=False),
         sa.Column("description", sa.Text(), nullable=True),
-        sa.Column("status", task_status_enum, nullable=False),
-        sa.Column("priority", task_priority_enum, nullable=False),
+        sa.Column("status", sa.String(length=30), nullable=False),
+        sa.Column("priority", sa.String(length=30), nullable=False),
         sa.Column("due_date", sa.DateTime(timezone=True), nullable=True),
         sa.Column("created_by", sa.Integer(), nullable=False),
         sa.Column("assignee_id", sa.Integer(), nullable=True),
@@ -99,6 +94,3 @@ def downgrade() -> None:
     op.drop_index(op.f("ix_users_id"), table_name="users")
     op.drop_index(op.f("ix_users_email"), table_name="users")
     op.drop_table("users")
-
-    sa.Enum(name="task_priority_enum").drop(op.get_bind(), checkfirst=True)
-    sa.Enum(name="task_status_enum").drop(op.get_bind(), checkfirst=True)
